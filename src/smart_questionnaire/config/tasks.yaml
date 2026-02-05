@@ -1,0 +1,38 @@
+extract_axes_task:
+  description: >
+    Given product metadata—
+    name: {product_name}, 
+    price: {price}, 
+    purchase_date: {purchase_date}, 
+    tags: {tags}—
+    identify 4–5 key feedback themes (axes) and explain why each matters.
+  expected_output: >
+    A JSON list of axes, each with a 1–2 sentence rationale.
+  agent: context_extractor
+
+draft_questions_task:
+  description: >
+    1. Receive the list of axes (with rank and rationale).  
+    2. For each axis, choose the most effective question type(s) creatively:  
+      - If open narrative yields best insight, use an “open_text” prompt.  
+      - If comparative judgments matter, use ranking or paired-comparison.  
+      - If frequency or agreement is key, use Likert or frequency scales.  
+      - If categorical feedback, use MCQ or checkboxes.  
+    3. Craft each question: 
+      • Keep under 20 words.  
+      • Tag with “type” (e.g. likert, mcq, open_text, ranking).  
+      • If type has options or a scale, list them explicitly (e.g. scale: 1–7; options: […] ).  
+    4. Validate clarity, neutrality, and relevance to the axis and product.
+  expected_output: >
+    A markdown file including a list mapping each axis to 20 candidate questions 
+    with type tags. Remember to not write your thinking process in the output.
+  agent: question_drafter
+
+select_questions_task:
+  description: >
+    From the pool of drafted questions, choose up to {max_questions} to cover the top 3 axes. 
+    Score by insight value vs. type fatigue, then order for logical flow. Only return the questions. No furthure explanations.
+  expected_output: >
+    The final questionnaire: an ordered list of questions with their full details,
+    each labeled with its type, and output as a markdown file with standard styling.
+  agent: question_selector
